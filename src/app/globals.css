@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────
+   ATLANTA MEDICAL AESTHETICS — DESIGN TOKENS
+   Palette: deep bottle green × warm ivory × champagne gold
+   Typography: Cormorant Garamond (display) × DM Sans (body)
+─────────────────────────────────────────────*/
+
+@theme inline {
+  /* Surfaces */
+  --color-ivory:     var(--ivory);
+  --color-parchment: var(--parchment);
+  --color-background: var(--ivory);
+  --color-foreground: var(--fg);
+
+  /* Brand greens */
+  --color-forest:     var(--forest);
+  --color-forest-mid: var(--forest-mid);
+  --color-forest-light: var(--forest-light);
+
+  /* Accent */
+  --color-gold:  var(--gold);
+  --color-gold-light: var(--gold-light);
+
+  /* Text */
+  --color-text-primary:   var(--fg);
+  --color-text-muted:     var(--text-muted);
+  --color-text-on-dark:   var(--text-on-dark);
+
+  /* Legacy shadcn compat */
+  --color-primary:            var(--forest);
+  --color-primary-foreground: var(--ivory);
+  --color-muted:              var(--parchment);
+  --color-muted-foreground:   var(--text-muted);
+  --color-border:             var(--border-subtle);
+  --color-accent:             var(--gold);
+
+  /* Typography */
+  --font-display: var(--font-display);
+  --font-sans:    var(--font-body);
+
+  /* Radius — minimal, intentional */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+/* ── Colour values ──────────────────────────*/
+:root {
+  --forest:       #1C2E24;
+  --forest-mid:   #2C4636;
+  --forest-light: #3D5E4A;
+  --ivory:        #F8F5F0;
+  --parchment:    #EDEAD5;
+  --gold:         #C4A97D;
+  --gold-light:   #D9C8A0;
+  --fg:           #1A2920;
+  --text-muted:   #5C7365;
+  --text-on-dark: #F0EDE5;
+  --border-subtle: color-mix(in srgb, #1C2E24 12%, transparent);
+  --border-gold:   color-mix(in srgb, #C4A97D 40%, transparent);
+}
+
+/* ── Base layer ─────────────────────────────*/
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--fg);
+    font-family: var(--font-body, "DM Sans", ui-sans-serif, system-ui, sans-serif);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display, "Cormorant Garamond", Georgia, serif);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--gold) 30%, transparent);
+  }
+}
+
+/* ── Credential marquee ─────────────────────*/
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Service list hover ─────────────────────*/
+.service-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: padding-left 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+}
+
+/* Top border on the first service item only */
+li:first-child .service-row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.service-row:hover {
+  padding-left: 0.75rem;
+  border-bottom-color: var(--gold);
+}
+
+.service-row:hover .service-arrow {
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+.service-arrow {
+  transition: transform 0.25s ease, color 0.25s ease;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* ── Gold vertical rule ─────────────────────*/
+.gold-rule-v {
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ── Skip link (a11y) ───────────────────────*/
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* ── Hero grain overlay (CSS noise) ────────*/
+.hero-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+/* ── Mobile-responsive layouts ──────────────*/
+@media (max-width: 768px) {
+  /* Hero: stack layout on mobile */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .hero-rule { display: none !important; }
+  .hero-stats {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 2rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Section grids: single column on mobile */
+  .section-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  /* Footer: single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* CTA: single column */
+  .cta-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* Nav: hide text links on mobile, keep Book Now */
+  .nav-links { display: none !important; }
+}
+
+/* ── Reduced motion ─────────────────────────*/
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

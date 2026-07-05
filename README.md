@@ -1,0 +1,3 @@
+# site-base — Autonomous Web Studio shell
+
+This is the cloned-per-job base template the builder-agent copies for each client or prospect site, then themes through the pipeline. The stack that actually landed: Next.js 16.2.9 (App Router, `src/` dir, `@/*` alias, Turbopack build), React 19.2.4, Tailwind CSS 4.3.1, TypeScript, and ESLint. shadcn/ui is pre-initialized (`components.json`, base color `neutral`, lucide icons) with baseline `button` and `card` components in `src/components/ui/`. Add more components with `npx shadcn@latest add <name> --yes` from this directory. Develop with `npm run dev`; produce a production build with `npm run build`.
